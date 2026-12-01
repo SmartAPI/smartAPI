@@ -32,7 +32,7 @@ if __name__ == "__main__":
     logger = logging.getLogger("routine")
     options.parse_command_line()
     if not options.debug and options.prod:
-        crontab("0 0 * * *", func=run_routine, start=True)
+        crontab("0 0 * * *", func=run_routine, start=True, loop=IOLoop.current().asyncio_loop)
         logger.info("Crontab configured successfully.")
 
     IOLoop.current().add_callback(setup)
