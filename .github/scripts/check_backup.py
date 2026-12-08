@@ -32,6 +32,13 @@ import os
 import requests
 
 from datetime import datetime
+from zoneinfo import ZoneInfo
+
+# The SmartAPI server names its nightly backup with its own local date (PST),
+# and creates it at 00:00 PST. GitHub runners use UTC, so the date must be
+# computed in the server's timezone. Otherwise a delayed scheduled run that
+# starts after 16:00 PST looks for the next day's file, which doesn't exist yet.
+SERVER_TZ = ZoneInfo("America/Los_Angeles")
 
 
 def send_slack_notification(message):
@@ -64,7 +71,7 @@ def send_slack_notification(message):
 def check_backup_file():
 
     # Create the expected file name
-    today_date = datetime.today().strftime("%Y%m%d")
+    today_date = datetime.now(SERVER_TZ).strftime("%Y%m%d")
     expected_file = f"{os.getenv('S3_FOLDER')}smartapi_{today_date}.zip"
 
     # Create the S3 client

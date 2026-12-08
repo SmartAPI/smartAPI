@@ -3,7 +3,7 @@ name: Check S3 Backup and Notify Slack
 on:
   workflow_dispatch:  # Allows manual trigger from GitHub Actions UI
   schedule:
-    - cron: '0 13 * * *' # 5:00 AM PST (UTC-8)
+    - cron: '23 13 * * *' # 5:23 AM PST (UTC-8). Off the top of the hour: GitHub delays scheduled runs most at :00
 
 jobs:
   check-backup:
